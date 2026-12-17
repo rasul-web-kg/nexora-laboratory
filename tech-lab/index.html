@@ -1,0 +1,78 @@
+﻿<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tech Lab - NEXORA Laboratory</title>
+<link rel="stylesheet" href="src/tech.css"><link rel="stylesheet" href="src/center.css">
+<link rel="stylesheet" href="src/assistant.css"><link rel="stylesheet" href="src/engine.css">
+<body>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню NEXORA"><svg viewBox="0 0 46 36" aria-hidden="true"><path fill="#baaaff" d="M0 34 8 2h9L9 34zm29 0 8-32h9l-8 32z"/><path fill="white" d="M8 2h10l20 32H28z"/></svg></button>
+<nav id="nav" hidden><a class="back" href="../index.html">Главная NEXORA</a><a href="#home">Tech Lab</a></nav>
+<header id="home"><a class="back brand" aria-label="NEXORA Laboratory" href="../index.html">EXORA</a>
+<a class="back" href="../index.html">Главная</a><a href="#tools">Инструменты</a><a href="#learn">Материалы</a>
+<button id="pause" aria-label="Остановить анимацию">Ⅱ</button></header>
+<main>
+<div class="hero"><svg id="waves" aria-hidden="true" viewBox="0 0 1200 360" preserveAspectRatio="none"><defs><linearGradient id="stream"><stop stop-color="#3424cc"/><stop offset=".48" stop-color="#523dfc"/><stop offset=".78" stop-color="#a846ff"/><stop offset="1" stop-color="#59baff"/></linearGradient></defs></svg>
+<div class="copy"><a class="back crumb" href="../index.html">← NEXORA Laboratory</a>
+<small>01 / Компьютерная техника</small>
+<h1>Tech <span>Lab</span></h1>
+<p>Диагностика, ремонт, модернизация и оптимизация компьютеров. Помогаем разобраться в комплектующих и подобрать подходящую конфигурацию под ваши задачи.</p>
+<div class="actions"><button class="primary" id="begin">Начать диагностику →</button><button id="overview">Обзор раздела</button></div></div>
+<section class="scene" aria-label="Интерактивная модель компьютера">
+<div id="illumination"></div><div class="orbit"></div><div class="orbit other"></div>
+<div id="camera" tabindex="0" aria-label="Поверните модель перетаскиванием или стрелками"><div id="pc"></div></div>
+<div class="hud"><small>КОМПОНЕНТЫ</small><div id="shortcuts"></div></div>
+<div class="controls"><button id="reset" aria-label="Вернуть исходный ракурс" title="Вернуть ракурс">↺</button><button id="explode" aria-pressed="false">Разобрать ПК</button><button id="parts">Все детали</button></div>
+</section></div>
+<section id="tools" aria-label="Инструменты"><div id="tabs"></div>
+<div class="work"><div id="panel"></div>
+<section id="monitor"><div class="row"><h2>Анализ системы</h2><button id="source" aria-pressed="false">Подключить ПК</button></div>
+<div id="gauges"></div><div id="metric" aria-live="polite"></div>
+<svg id="chart" viewBox="0 0 300 42" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10H300M0 21H300M0 32H300" stroke="#907bff33"/><polyline fill="none" stroke="#64eafa" stroke-width="2"/></svg>
+<div id="notice" role="status"></div>
+<div id="liveActions" hidden><button id="hardware">Комплектующие</button><button id="review">Сводка для Нексоры</button></div></section></div></section>
+<section id="learn"><h2>Полезные материалы</h2><div id="articles"></div></section>
+</main>
+<footer><a class="back" href="../index.html">← Вернуться в NEXORA</a><a href="#home">Наверх ↑</a></footer>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><small>NEXORA / TECH LAB</small><h2 id="heading"></h2><div id="body"></div></dialog>
+<button hidden id="skip">Пропустить</button>
+<div id="assistant" hidden>
+  <button id="ask" aria-label="Нексора AI - открыть чат на весь экран" aria-controls="chat" aria-expanded="false" title="Нажмите для чата или смахните влево для боковой панели">
+    <span><em>Здравствуйте! Чем могу вам помочь?</em></span>
+    <i class="portrait" aria-hidden="true"></i>
+  </button>
+  <button id="dockChat" aria-label="Открыть боковую панель" title="Открыть сбоку">‹</button>
+  <button id="foldNexora" aria-controls="ask dockChat" aria-expanded="true" aria-label="Свернуть Нексору" title="Свернуть Нексору">−</button>
+  <aside id="chat" hidden aria-labelledby="chatTitle">
+    <div class="nxScene" aria-hidden="true">
+      <div class="nxPhoto"></div><div class="nxWide"></div>
+      <svg viewBox="0 0 900 200" preserveAspectRatio="none">
+        <path d="M-40 120 Q180 0 370 129T940 22"/>
+        <path d="M-40 160 Q210 30 410 140T940 65"/>
+        <path d="M-40 172 Q220 55 400 143T940 44"/>
+      </svg>
+    </div>
+    <div class="chatBar">
+      <strong id="chatTitle">Нексора AI<small>Локальный справочник</small></strong>
+      <button id="scenery" aria-label="Скрыть фон" aria-pressed="true" title="Скрыть фон">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-4 3 2 4-5 5 6"/></svg>
+      </button>
+      <button id="mode"></button><button id="dismiss" aria-label="Закрыть чат">×</button>
+    </div>
+    <div class="conversation">
+    <div id="messages" role="log" aria-label="Переписка"></div>
+    <div id="suggestions"><button>ПК тормозит</button><button>Как выбрать GPU?</button><button>Совместимость</button></div>
+    <form id="question"><input aria-label="Вопрос о сайте" placeholder="Спросите Нексору..." required maxlength="400" autocomplete="off"><button aria-label="Отправить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 21 3l-7 18-3-8zM11 13 21 3"/></svg></button></form>
+    </div>
+  </aside>
+</div>
+
+<script src="src/pc.js"></script>
+<script src="src/tools.js"></script><script src="src/storage.js"></script><script src="src/center.js"></script>
+<script src="src/live.js"></script>
+<script src="src/guide.js"></script>
+<script defer src="src/vendor/three.min.js"></script><script defer src="src/tower.js"></script><script defer src="src/engine.js"></script></body></html>
+
+
+
+

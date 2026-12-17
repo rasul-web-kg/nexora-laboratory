@@ -13,9 +13,6 @@ header{height:104px;padding-left:68px;gap:30px}
 .logo svg{width:37px}
 .about{font-size:14px}
 #menu,nav{position:fixed;z-index:5;left:max(var(--pad),env(safe-area-inset-left));top:max(29px,env(safe-area-inset-top))}
-#menu i{display:block;width:19px;height:1px;background:currentColor;margin:5px auto;transition:.3s}
-#menu[aria-expanded=true] i:first-child{transform:translateY(3px) rotate(45deg)}
-#menu[aria-expanded=true] i+i{transform:translateY(-3px) rotate(-45deg)}
 nav{top:calc(max(29px,env(safe-area-inset-top)) + 55px);background:#11111bf7;border:1px solid #ffffff30;border-radius:22px;padding:12px;box-shadow:0 20px 60px #0009}
 nav a{display:block;padding:14px 28px}
 #pause:before{content:"";display:block;border-inline:2px solid;width:5px;height:14px;margin:auto}
@@ -116,3 +113,39 @@ h1{font-size:min(14vw,8svh);margin-top:12px}
 .camera:after{content:"";position:absolute;inset:9%;pointer-events:none;background:radial-gradient(ellipse 50% 2%,#fff,transparent 95%),radial-gradient(circle,#fff 2%,#f5e6ffed 5%,#b9abffb0 12%,#6238ff55 32%,transparent 67%);mix-blend-mode:screen}
 @media(min-width:761px) and (min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){#stage{bottom:24%}.intro{width:36vw}}
 @media(max-width:760px){#stage{top:7%;bottom:43%;--a:min(17vw,10svh)}}
+
+/* Каталог */
+#labs {
+  position:relative; isolation:isolate; text-align:center;
+  background:radial-gradient(ellipse at 55% 52%,#271156,transparent 72%);
+}
+#labs:before {
+  content:""; position:absolute; inset:0 calc(-1 * var(--pad));z-index:-1;
+  background:radial-gradient(ellipse 42% 14% at 90% 9%,#5625b966,transparent),
+    radial-gradient(ellipse 75% 6% at 50% 93%,#823aff55,transparent),
+    radial-gradient(1px 1px at 23% 47%,#dfcaff,transparent) 0 0/71px 89px,
+    radial-gradient(1px 1px at 39% 20%,#9abaff,transparent) 0 0/113px 53px;
+}
+#labs h2{position:relative;width:fit-content;margin:10px auto 52px;font-weight:600;letter-spacing:-.045em;
+  background:linear-gradient(white 25%,#b197ff);background-clip:text;color:transparent}
+#labs h2:after{content:"";position:absolute;inset:4% -10% -14%;border-radius:50%;border-bottom:1px solid #bd81ff;transform:rotate(-5deg);box-shadow:0 7px 9px -8px #ac67ff}
+#grid .card{
+  padding:18px;background:radial-gradient(ellipse at 50% 43%,#43238788,transparent 71%),
+    linear-gradient(145deg,#27204a,#0b0923 52%,#241747);
+  border-color:#a79bf588;box-shadow:inset 0 1px 2px #fff7,inset 0 -8px 24px #9275ff30,0 9px 18px #04011499;
+}
+#grid .card:hover{box-shadow:inset 0 0 30px #9a56ff66,0 0 26px #813fff88}
+#grid .card svg{margin:-17px auto 4px;height:clamp(180px,16vw,305px)}
+#grid .card strong{font-weight:600}
+#grid .card small{color:#eeeaff}
+#grid .card .model{filter:drop-shadow(0 6px 5px #050025) drop-shadow(0 0 6px #9565ff)}
+/* Нексора AI */
+footer{padding-right:94px}
+@media(min-width:1000px){
+ body:has(#chat:not([hidden],.full)){padding-right:420px}
+ body:has(#chat:not([hidden],.full)) #grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(#chat:not([hidden],.full)) #stage{bottom:29%;--a:min(10vw,13svh)}
+ body:has(#chat:not([hidden],.full)) .caption{display:block}
+ body:has(#chat:not([hidden],.full)) h1{font-size:5vw}
+ body:has(#chat:not([hidden],.full)) .intro{width:100%}
+}

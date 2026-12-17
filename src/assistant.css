@@ -1,0 +1,151 @@
+﻿/* Нексора AI */
+#assistant{--edge:max(20px,env(safe-area-inset-right));--floor:max(22px,env(safe-area-inset-bottom));--glide:cubic-bezier(.2,.8,.2,1)}
+.playing #assistant,.pending #assistant{display:none}
+#assistant>button{
+  position:fixed;right:var(--edge);bottom:var(--floor);z-index:14;
+  padding:0;transition:opacity .3s,scale .45s var(--glide),visibility .35s;
+  animation:nxArrival .6s var(--glide) both;
+}
+#assistant:has(#chat:not([hidden]))>button,#assistant.folded :is(#ask,#dockChat){
+  visibility:hidden;opacity:0;scale:.45;pointer-events:none;animation:none
+}
+#assistant #ask{width:50px;height:50px;touch-action:pan-y;border:0;background:none}
+#ask .portrait{
+  position:absolute;inset:0;border-radius:50%;
+  background:url("../assets/images/assistant/nexora-portrait.webp") 50% 41.5% / 185% auto;
+  border:2px solid #e1caff;box-shadow:0 0 6px #ecbbff,0 0 22px #8b5cf6;
+  transition:transform .4s
+}
+#ask:hover .portrait{transform:scale(1.06)}
+#ask:after,.nxScene:after{
+  content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid #ae78ff66;
+  border-top-color:#79f4ff;border-bottom-color:#c37aff;animation:nxSpin 6s linear infinite
+}
+#ask span{
+  display:flex;align-items:center;position:absolute;right:25px;top:0;height:100%;
+  width:min(232px,calc(100vw - 66px));padding:6px 32px 6px 15px;text-align:left;
+  background:linear-gradient(110deg,#46247de8,#170e3bee);backdrop-filter:blur(12px);
+  border:1px solid #cb9aff;border-radius:25px 0 0 25px;box-shadow:0 0 16px #873cfa77;
+  clip-path:inset(-18px -1px -18px 100% round 30px);transition:clip-path .65s var(--glide)
+}
+#ask em{font:500 14px/1.25 "Segoe UI",sans-serif;opacity:0;transition:opacity .22s}
+#ask.greet span{clip-path:inset(-18px -1px -18px -18px round 30px)}
+#ask.greet em{opacity:1;transition-delay:.3s}
+#ask.greet .portrait{animation:nxPulse 1.5s ease-in-out}
+#assistant :is(#dockChat,#foldNexora){
+  min-width:28px;min-height:28px;font:20px/1 Arial;background:#201043;border-color:#a784f9;
+  right:calc(var(--edge) - 12px);bottom:calc(var(--floor) - 12px)
+}
+#assistant #foldNexora{bottom:calc(var(--floor) + 39px)}
+#assistant.folded #foldNexora{bottom:var(--floor);right:var(--edge);width:44px;height:44px;color:#78faff}
+.chatFull{overflow:hidden}
+#chat{
+  position:fixed;z-index:16;isolation:isolate;overflow:hidden;
+  bottom:calc(var(--kb,0px) + 14px);right:14px;
+  width:min(394px,calc(100% - 28px));height:min(730px,calc(var(--vh,100dvh) - 28px));
+  border:1px solid #af95ff8c;border-radius:27px;background:#090520;
+  box-shadow:0 15px 68px #04001299,0 0 25px #663fff36;
+  transition:width .52s var(--glide),height .52s var(--glide),bottom .52s var(--glide),right .52s var(--glide),
+    border-radius .42s,clip-path .48s var(--glide),opacity .35s,display .48s allow-discrete;
+  clip-path:circle(150% at calc(100% - 36px) calc(100% - 36px))
+}
+#chat.full{width:100%;height:var(--vh,100dvh);bottom:var(--kb,0px);right:0;border-radius:0;border:0}
+#chat[hidden]{clip-path:circle(24px at calc(100% - 36px) calc(100% - 36px));opacity:0;pointer-events:none}
+@starting-style{
+  #chat:not([hidden]){clip-path:circle(24px at calc(100% - 36px) calc(100% - 36px));opacity:0}
+}
+.nxScene,.nxPhoto,.nxWide,.nxScene:before{position:absolute;inset:0;pointer-events:none}
+.nxScene{z-index:-1;overflow:hidden;transition:opacity .45s}
+.nxPhoto,.nxWide{inset:-6px;translate:var(--pan,0px) var(--lift,0px);transition:opacity .45s,translate .8s ease-out}
+.nxPhoto{background:url("../assets/images/assistant/nexora-portrait.webp") center 81% / auto 145% no-repeat}
+.nxWide{opacity:0}
+.nxScene:before{content:"";z-index:1;background:linear-gradient(#05021988,transparent 16% 34%,#080425ac 54%,#060320e0),radial-gradient(ellipse at 0 75%,#7047ff55,transparent 65%);animation:nxLight 6s ease-in-out alternate infinite}
+.nxScene:after{inset:46% 10% auto;height:14%;rotate:-14deg;opacity:.46;animation:nxOrbit 8s alternate infinite ease-in-out}
+.nxScene svg{position:absolute;width:110%;left:-5%;bottom:1%;height:24%;z-index:2;fill:none;stroke:#9c69ff;opacity:.63;filter:drop-shadow(0 0 4px #974aff);animation:nxFlow 9s alternate infinite ease-in-out}
+.nxScene path:nth-child(2){stroke:#50e6ff;stroke-dasharray:36 20 180 55;animation:nxRun 19s linear infinite}
+.nxPoint{position:absolute;width:3px;height:3px;border-radius:50%;background:#adeaff;box-shadow:0 0 7px #9276ff;pointer-events:none;animation:nxDust 6s ease-in-out infinite alternate;z-index:2}
+#ask .nxPoint{z-index:-1;animation:nxBurst 1.9s infinite}
+#ask:not(.greet) .nxPoint{display:none}
+#chat.plain .nxScene,#chat.short .nxScene{opacity:0}
+.chatBar,#suggestions,#question{display:flex;align-items:center;gap:7px}
+.chatBar{position:absolute;inset:0 0 auto;padding:14px;background:linear-gradient(#050220c9,transparent)}
+.chatBar strong{font-size:18px;letter-spacing:-.04em;margin-right:auto}
+.chatBar small{display:block;margin-top:4px;text-transform:none;color:#c9c4ea;font:12px "Segoe UI",sans-serif;letter-spacing:0}
+#chat button{
+  min-height:40px;min-width:40px;padding:0 13px;background:#201443b8;border-color:#ad90ff66;
+  font-size:14px;transition:background .25s,border-color .25s
+}
+#chat button:hover,#chat button:focus-visible{background:#493181;border-color:#66e5ff;color:white}
+#chat :is(#dismiss,#scenery,#question button){display:grid;place-items:center;padding:0;font:23px Arial}
+#chat button svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+#chat #scenery[aria-pressed=true]{color:#8dfaff}
+.conversation{
+  position:absolute;inset:43% 12px max(12px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:10px;transition:inset .5s var(--glide)
+}
+#messages{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:#8866cb transparent;padding:3px}
+#messages:has(.reply:only-child){display:flex;align-items:end}
+#messages div,#question{
+  border:1px solid #b696fa61;background:linear-gradient(125deg,#32225ebf,#100e30d9);
+  backdrop-filter:blur(16px);box-shadow:inset 0 1px #ece3ff20,0 8px 22px #05021836
+}
+#messages div{width:fit-content;max-width:94%;margin:8px 0;padding:12px 16px;line-height:1.5;border-radius:20px 20px 20px 5px;animation:nxMessage .32s ease-out}
+#messages .mine{margin-left:auto;border-radius:20px 20px 5px;background:#422597cb;border-color:#73e1ff80}
+#messages button{display:block;margin-top:8px;text-align:left}
+#messages .thinking{font-size:13px;color:#cbdbff}
+.thinking:after{content:" •••";color:#55eaff;animation:nxLight .5s alternate infinite}
+#suggestions{flex-wrap:wrap}
+#suggestions button{min-height:34px;font-size:13px;padding:0 10px}
+#question{flex:none;padding:6px 6px 6px 16px;border-radius:28px;border-color:#a583ffab}
+#question:focus-within{border-color:#5ce4f9}
+#question input{min-width:0;flex:1;background:none;border:0;color:white;font:16px "Segoe UI",sans-serif;outline:none}
+#question input::placeholder{color:#d4cbea}
+#chat #question button{background:linear-gradient(135deg,#994dff,#5337b8);border-color:#c69aff;box-shadow:0 0 16px #834dfa77}
+@media(min-width:850px) and (min-aspect-ratio:6/5){
+  .full .nxWide{opacity:1;background:url("../assets/images/assistant/nexora-landscape.webp") right center / min(100vw,200dvh) auto no-repeat;inset:50% 0 auto auto;width:min(100vw,200dvh);height:min(50vw,100dvh);transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 9% 92%,transparent),linear-gradient(90deg,transparent,#000 5%);mask-composite:intersect}
+  .full .nxPhoto{opacity:0}
+  .full .nxScene:before{background:radial-gradient(ellipse at 10% 65%,#4535c55c,transparent 60%)}
+  .full .nxScene:after{inset:60% -3% auto auto;width:40%;height:13%}
+  .full .chatBar{padding:4vh 5vw}
+  .full .chatBar strong{font-size:26px}
+  .full .conversation{inset:16% 39% 9% 9%;gap:18px;max-width:840px}
+  .full #messages div{font-size:18px;padding:17px 22px}
+  .full #messages .reply:only-child{font-size:clamp(24px,2.5vw,42px);line-height:1.23;letter-spacing:-.035em;padding:0;margin-bottom:4vh;background:none;box-shadow:none;border:0;backdrop-filter:none}
+  .full #question{padding:9px 9px 9px 23px;border-radius:36px}
+  .full #question button{width:48px;height:48px}
+}
+#chat:is(.plain,.short) .conversation{top:74px}
+@media(max-width:999px){
+  #chat.compact:not(.full){height:max(210px,35dvh)}
+  #chat.compact .conversation{top:62px}
+  #chat.compact :is(.nxScene,#suggestions){display:none}
+}
+@media(max-width:410px){
+  .chatBar{padding:12px 8px;gap:4px}
+  .chatBar strong{font-size:16px}
+  .chatBar small{font-size:10px}
+  #chat #mode{font-size:12px;padding:0 8px}
+  #suggestions{gap:5px}
+  #suggestions button{min-height:32px;padding:0 8px}
+}
+.short #suggestions{display:none}
+@keyframes nxArrival{from{opacity:0;transform:translateY(10px) scale(.6)}}
+@keyframes nxSpin{to{rotate:360deg}}
+@keyframes nxPulse{50%{box-shadow:0 0 26px #ae6bff,0 0 8px #70eaff}}
+@keyframes nxBurst{from{opacity:0}40%{opacity:1}to{opacity:0;transform:translate(-32px,-34px)}}
+@keyframes nxLight{to{opacity:.66}}
+@keyframes nxOrbit{to{rotate:9deg;translate:0 6px}}
+@keyframes nxFlow{to{translate:4% -12%}}
+@keyframes nxRun{to{stroke-dashoffset:-582}}
+@keyframes nxDust{to{translate:7px -29px;opacity:.2}}
+@keyframes nxMessage{from{opacity:0;transform:translateY(9px)}}
+.paused #assistant *,.paused #assistant *:after,.paused #assistant *:before,.plain .nxScene *,.short .nxScene *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+  #assistant *,#assistant *:before,#assistant *:after{animation:none!important;transition:none!important}
+}
+
+@media(max-width:999px){#ask span{right:0;top:auto;bottom:60px;border-radius:24px 24px 3px 24px;padding:6px 16px;width:200px}}
+#chat #showReply{align-self:flex-start;border-color:#72ddff88;color:#d5f6ff;font-size:13px;min-height:34px}
+.conversation:has(#showReply:not([hidden])) #suggestions{display:none}
+.writing span:after{content:"";display:inline-block;height:1em;width:2px;margin-left:3px;vertical-align:-.12em;background:#94efff;box-shadow:0 0 6px #a855f7;animation:nxLight .48s alternate infinite}
+#messages .thinking{color:#dae1ff}

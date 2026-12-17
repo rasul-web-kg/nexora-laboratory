@@ -1,0 +1,61 @@
+﻿dialog.dc{width:min(1090px,96vw);max-height:94dvh;padding:clamp(14px,2.4vw,34px);background:radial-gradient(ellipse at 15% 0,#35236e85,transparent 53%),linear-gradient(125deg,#11102aed,#090a1dfc);border:1px solid #a892ff66;box-shadow:0 30px 120px #000a,inset 0 1px #fff3;backdrop-filter:blur(26px)}
+.dc h2{font-size:clamp(21px,3vw,35px);letter-spacing:-.04em;margin:10px 0 17px}
+.dc button{font-size:14px;padding:9px 14px;margin:0;transition:.22s}
+.dc button:hover{border-color:#74faff;box-shadow:0 0 19px #7040ff50;transform:translateY(-1px)}
+.dc [aria-pressed=true]{background:linear-gradient(135deg,#9251ef,#4825b6);border-color:#c29bff;box-shadow:0 0 18px #733eff50}
+.dcRow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.dcShell{display:grid;grid-template-columns:38% 1fr;gap:18px;align-items:start}
+.dcProfile,.dcPane{min-width:0;padding:18px;overflow-wrap:anywhere;border-radius:22px;border:1px solid #9582fe42;background:linear-gradient(145deg,#47397c33,#080a2099);box-shadow:inset 0 1px #ffffff18}
+.dcProfile{text-align:center}
+.dcProfile .dcRow{justify-content:center}
+.dcProfile button{padding:8px 12px}
+.dcProfile details{text-align:left;margin-top:14px}
+.dc summary{cursor:pointer;text-align:center;color:#86f2ff;line-height:2}
+.dc p{font-size:14px;line-height:1.52;margin:12px 0;color:#cdcce6}
+.dcProfile p{font-size:12px}
+.dcStage{isolation:isolate;position:relative;overflow:hidden;perspective:850px;height:300px;background:radial-gradient(ellipse,#7231df54,transparent 71%)}
+.dcStage:before,.dcOrbit{content:"";position:absolute;inset:31% 4%;border:1px dashed #aa88ffb3;border-radius:50%;transform:rotate(-13deg)}
+.dcStage:before{inset:85% 20% 6%;transform:none;border:1px solid #ac70ff;box-shadow:0 0 28px #7532ff,inset 0 0 18px #5324c5}
+.dcOrbit i{position:absolute;right:0;top:35%;width:8px;height:8px;background:#6cfaff;border-radius:50%;box-shadow:0 0 14px #60eeff}
+.dcStage:after{content:"";position:absolute;top:10%;left:7%;width:86%;height:2px;background:linear-gradient(90deg,transparent,#76ffff,transparent);box-shadow:0 2px 15px #5cdfff;animation:dcSweep 4s ease-in-out infinite alternate;pointer-events:none}
+@keyframes dcSweep{to{top:86%}}
+.dcModel{position:absolute;top:48%;left:50%;width:0;height:0;font-size:2.46px;transform-style:preserve-3d;transform:rotateX(-11deg) rotateY(-29deg);transition:transform .45s;pointer-events:none}
+.dcModel.phone,.dcModel.tablet{transform:rotateX(9deg) rotateY(-23deg) rotateZ(-10deg);font-size:2.7px}
+.dcModel .side{border-radius:1em}
+.dcModel .dcGlass{background:radial-gradient(circle at top left,#7047d4,#241752 62%,#121027);border:1.7em solid #12102d;border-radius:6em;box-shadow:0 0 0 .7em #b0a4ff,0 0 11em #824fffab;display:grid;justify-items:center;align-content:center;gap:2em}
+.dcLens{position:absolute;top:2em;width:3em;height:3em;border-radius:50%;background:#06041f}
+.dcMark{font:italic bold 9em Arial;border:.1em solid #6efbff;border-radius:50%;width:2.7em;line-height:2.5;text-shadow:0 0 1em #a45aff}
+.dcGlass i{height:1em;background:#b69bff;border-radius:1em}
+.dcGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dc .dcCard{position:relative;min-height:82px;border-radius:16px;text-align:left;padding:12px 8px 12px 63px;background:linear-gradient(115deg,#383066aa,#13133199);font-weight:600;overflow-wrap:anywhere}
+.dcCard i{position:absolute;left:10px;top:calc(50% - 21px);width:42px;height:42px;background:radial-gradient(circle,#171636 58%,transparent 60%),conic-gradient(#68f4ff var(--arc),#8865ff66 0);border-radius:50%;display:grid;place-items:center;font:23px Arial;color:#b9acff}
+.dcMeter{display:block;font-weight:400;color:#7eecff;font-size:13px;margin-top:6px}
+.dcChart{border-radius:16px;padding:14px;margin-top:14px;background:linear-gradient(#151632,#151332);font-size:13px}
+.dcChart .dcMeter{float:right;margin:0}
+.dcChart svg{width:100%;height:72px;display:block;margin-top:12px;background:repeating-linear-gradient(#9390ff26 0 1px,transparent 1px 18px)}
+.dcChart polyline{filter:drop-shadow(0 0 4px #5cafff)}
+.dcHint{border-left:2px solid #60eaff;background:#6a54ac26;padding:14px;border-radius:0 12px 12px 0;margin:12px 0;font-size:14px}
+.dcPane>button,.dcHint button{margin:6px 6px 0 0}
+.dcFiles>div:not(.dcBar){max-height:260px;overflow:auto}
+.dcBar{font-size:13px;background:linear-gradient(90deg,#6139c9 var(--size),#242242 0);padding:6px 10px;border-radius:9px;margin:5px 0}
+.dcPane>:first-child{animation:dcIn .32s ease-out}
+@keyframes dcIn{from{opacity:.6;translate:0 4px}}
+.paused .dc *{animation:none!important;transition:none!important}
+@media(max-width:880px){
+.dcShell{grid-template-columns:1fr;gap:10px}
+.dcStage{height:155px;width:min(290px,100%);margin:auto}
+.dcModel,.dcModel.phone,.dcModel.tablet{font-size:1.28px}
+.dcProfile,.dcPane{padding:12px}
+.dcProfile .dcRow{margin-bottom:0}
+.dc .dcCard{padding:10px;font-size:13px}
+.dcCard i{position:static;margin-bottom:6px}
+.dcProfile:has(~.dcPane h3) .dcStage{display:none}
+.dcProfile:has(~.dcPane h3) .dcRow{margin-bottom:10px}
+.dc button{padding:8px 10px;font-size:13px}
+.dcRow{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.dc *,.dcStage:after{animation:none!important;transition:none!important}}
+.paused .dcStage:after{animation:none}
+
+.dcQuiet{position:absolute;inset:44% 0 auto;color:#9fefff}
+.dcStage:has(.dcQuiet){height:110px}

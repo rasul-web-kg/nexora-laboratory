@@ -1,0 +1,52 @@
+﻿.scene.engine{height:clamp(510px,42vw,810px);display:block;isolation:isolate}
+.engine #camera,.engine .hud,.engine .orbit{display:none}
+#tower{position:absolute;inset:60px 0 62px;width:100%;height:calc(100% - 122px);touch-action:none;cursor:grab}
+#tower:active{cursor:grabbing}
+.engineBar,.engine .controls,.engineOptions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px}
+.engine .controls,.engineBar{position:absolute;left:0;right:0;z-index:2}
+.engine .controls{bottom:5px}
+.engineBar{top:4px}
+.engine button,.engine select{padding:8px 14px;font-size:14px;background:#171231dd;border-color:#9585ed91;margin:0}
+.engine select{width:auto;max-width:100%;border-radius:25px}
+.engine #explode,.engine [aria-pressed=true]{background:linear-gradient(125deg,#8336cf,#39128f);box-shadow:0 0 18px #9220ee77,inset 0 1px 7px #ddaaff;border-color:#ca8bff}
+.engineTools,.engineCard{position:absolute;top:58px;right:0;z-index:4;width:min(350px,100%);max-height:calc(100% - 119px);overflow:auto;padding:17px;background:linear-gradient(125deg,#24174bef,#090b21ed);border:1px solid #a38bff88;border-radius:19px;backdrop-filter:blur(14px);box-shadow:0 14px 38px #0006}
+.engineTools label{font-size:14px}
+.engineTools input[type=color]{padding:3px}
+.engineTools input{accent-color:#be7bff}
+.engineCard{top:auto;bottom:60px;width:100%;padding:12px 50px 12px 16px}
+.engineCard>button{position:absolute;right:5px;top:5px}
+.engineCard p{color:#dddaf5;font-size:14px;margin:4px 0;line-height:1.45}
+.engineCard strong{color:#92fcff}
+.engine:has(.engineCard:not([hidden])) #tower{height:calc(100% - 236px)}
+.engine:has(.engineCard .engineOptions:not([hidden])):has(.engineCard:not([hidden])) #tower{height:calc(100% - 306px)}
+body.viewPC{overflow:hidden}
+.viewPC .hero{isolation:auto;z-index:999}
+.viewPC .scene.theater{position:fixed;inset:0;width:100%;height:100dvh;z-index:9999;background:radial-gradient(ellipse at 48% 48%,#2d195b,#070516 68%)}
+.theater .engineTools{right:2%}
+@media(min-width:960px){
+.theater .engineCard{width:270px;right:2%;bottom:22%}
+.scene.theater.engine:has(.engineCard:not([hidden])) #tower{height:calc(100% - 122px);width:calc(100% - 300px)}
+}
+@media(max-width:720px){
+.scene.engine{height:570px}
+.engine button,.engine select{font-size:12px;padding:6px 9px}
+.engineBar select{max-width:38%}
+.engine .controls,.engineBar,.engineOptions{gap:3px}
+.engine #reset{width:38px}
+.engineCard p{font-size:13px}
+.engineCard{padding:10px 36px 10px 10px}
+}
+@media(max-width:385px){.engineBar select{max-width:33%}.engine button{padding:5px 7px}}
+
+.tour{display:flex;gap:6px;margin:6px 0}
+.engine .tour button{font-size:12px;min-height:34px;padding:4px 10px}
+.scene.engine:not(.theater):has(.engineCard:not([hidden])) #tower{height:calc(100% - 301px)}
+@media(max-width:959px){
+.scene.engine.theater:has(.engineCard:not([hidden])) #tower{height:calc(100% - 304px)}
+.engineCard{max-height:190px}
+}
+@media(max-height:540px){
+.scene.engine.theater:has(.engineCard:not([hidden])) #tower{width:58%;height:calc(100% - 122px)}
+.theater .engineCard{width:42%;max-height:calc(100% - 124px);bottom:60px}
+}
+

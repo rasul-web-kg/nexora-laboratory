@@ -1,16 +1,31 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NEXORA Laboratory - цифровая лаборатория</title>
+<link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#10092a"><title>NEXORA Laboratory - цифровая лаборатория</title>
 <link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/motion.css">
+<link rel="stylesheet" href="src/assistant.css">
+<script>
+try {
+  if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !sessionStorage.getItem('nx-genesis') && Element.prototype.animate) {
+    document.documentElement.classList.add('pending')
+    setTimeout(()=>document.documentElement.classList.remove('pending'),5000)
+  }
+} catch {}
+</script>
 <body>
-<button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+<div id="veil" hidden></div>
+<div id="energy" hidden aria-hidden="true"><i></i><i></i></div>
+<button id="skip" hidden>Пропустить</button>
+<noscript><style>#menu,#pause,#core{display:none}#nav{display:flex;position:static;flex-wrap:wrap}header{padding-left:0}</style></noscript>
+<button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 46 36" aria-hidden="true"><path fill="#a499ff" d="M0 34 8 2h9L9 34zm29 0 8-32h9l-8 32z"/><path fill="white" d="M8 2h10l20 32H28z"/></svg></button>
 <nav id="nav" hidden><a href="#home">Главная</a><a href="#labs">Направления</a><a href="#about">О лаборатории</a></nav>
 <main>
 <section id="home">
 <header>
-<a class="logo" href="#home"><svg viewBox="0 0 46 36" aria-hidden="true"><path fill="#a499ff" d="M0 34 8 2h9L9 34zm29 0 8-32h9l-8 32z"/><path fill="white" d="M8 2h10l20 32H28z"/></svg>NEXORA</a>
+<a class="logo" aria-label="NEXORA Laboratory" href="#home">EXORA</a>
 <a class="about" href="#about">О лаборатории</a>
 <button id="pause" aria-label="Остановить анимацию"></button>
 </header>
@@ -24,15 +39,47 @@
 <div class="intro"><p>Объединяем технологии, дизайн и звук. Исследуем путь от первого прототипа до цифрового продукта.</p>
 <a class="cta" href="#labs">Направления <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div></div>
 </section>
-<section id="labs"><small>01 / Каталог</small><h2>Направления</h2><div id="grid"></div></section>
+<section id="labs"><small>01 / Каталог</small><h2>Направления</h2><noscript>Tech Lab, OS Lab, Web Lab, App Lab, MANAS AI, Music Lab, Design Lab, Design Playground</noscript><div id="grid"></div></section>
 <section id="about"><small>02 / NEXORA</small><h2>О лаборатории</h2>
 <p>В NEXORA мы изучаем, как устроены цифровые продукты. Начинаем с задачи, выбираем инструменты и собираем рабочий прототип. В нём можно проверить идею на разных устройствах и увидеть, как одно решение влияет на другое.</p>
 <details><summary>Как устроено ядро NEXORA?</summary><p>Восемь стеклянных блоков окружают источник света. У каждого блока шесть граней. При повороте меняется яркость каждой грани. Нажмите на ядро, чтобы раздвинуть блоки и рассмотреть конструкцию.</p><a href="#home">К ядру ↑</a></details>
 <details><summary>Что доступно в демоверсии?</summary><p>Можно исследовать ядро и открыть описание каждого направления. Отдельные сайты пока в планах. Сведения о команде, портфолио, новости и контакты появятся после подтверждения материалов.</p></details>
 </section></main>
-<footer>NEXORA Laboratory <a href="#home">Наверх ↑</a></footer>
+<footer>NEXORA Laboratory <button id="replay" hidden>Повторить вступление</button> <a href="#home">Наверх ↑</a></footer>
 <dialog aria-labelledby="title"><button aria-label="Закрыть">×</button><small id="number"></small><h2 id="title"></h2><p id="description"></p><button id="next">Следующее направление →</button></dialog>
+<div id="assistant" hidden>
+  <button id="ask" aria-label="Нексора AI - открыть чат на весь экран" aria-controls="chat" aria-expanded="false" title="Нажмите для чата или смахните влево для боковой панели">
+    <span><em>Здравствуйте! Чем могу вам помочь?</em></span>
+    <i class="portrait" aria-hidden="true"></i>
+  </button>
+  <button id="dockChat" aria-label="Открыть боковую панель" title="Открыть сбоку">‹</button>
+  <button id="foldNexora" aria-controls="ask dockChat" aria-expanded="true" aria-label="Свернуть Нексору" title="Свернуть Нексору">−</button>
+  <aside id="chat" hidden aria-labelledby="chatTitle">
+    <div class="nxScene" aria-hidden="true">
+      <div class="nxPhoto"></div><div class="nxWide"></div>
+      <svg viewBox="0 0 900 200" preserveAspectRatio="none">
+        <path d="M-40 120 Q180 0 370 129T940 22"/>
+        <path d="M-40 160 Q210 30 410 140T940 65"/>
+        <path d="M-40 172 Q220 55 400 143T940 44"/>
+      </svg>
+    </div>
+    <div class="chatBar">
+      <strong id="chatTitle">Нексора AI<small>Помощница по сайту</small></strong>
+      <button id="scenery" aria-label="Скрыть фон" aria-pressed="true" title="Скрыть фон">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-4 3 2 4-5 5 6"/></svg>
+      </button>
+      <button id="mode"></button><button id="dismiss" aria-label="Закрыть чат">×</button>
+    </div>
+    <div class="conversation">
+    <div id="messages" role="log" aria-label="Переписка"></div>
+    <div id="suggestions"><button>Направления</button><button>Как устроено ядро?</button><button>О лаборатории</button></div>
+    <form id="question"><input aria-label="Вопрос о сайте" placeholder="Спросите Нексору..." required maxlength="400" autocomplete="off"><button aria-label="Отправить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 21 3l-7 18-3-8zM11 13 21 3"/></svg></button></form>
+    </div>
+  </aside>
+</div>
 <script src="src/cards.js"></script>
 <script src="src/site.js"></script>
 <script src="src/core.js"></script>
+<script src="src/genesis.js"></script>
 </body></html>
+

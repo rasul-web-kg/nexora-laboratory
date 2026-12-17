@@ -35,7 +35,7 @@ const stars=Array.from({length:850},()=>[Math.random(),Math.random(),Math.random
 function field(){
   ctx.clearRect(0,0,w,h)
   ctx.globalCompositeOperation='lighter'
-  const count=w<600?320:850
+  const count=w<600 || navigator.hardwareConcurrency<=4 ? 280 : 850
   for(let i=0;i<count;i++){
     const [u,v,q]=stars[i],r=q*q*1.55+.3
     ctx.fillStyle='rgba(155,148,255,'+(.36+.3*Math.sin(t*q+u*66))+')'
@@ -80,6 +80,7 @@ function tick(now){
   frame=requestAnimationFrame(tick)
 }
 function sync(){
+  document.body.classList.toggle('paused',stopped)
   cancelAnimationFrame(frame)
   pause.classList.toggle('off',stopped)
   pause.setAttribute('aria-label',stopped?'Включить анимацию':'Остановить анимацию')

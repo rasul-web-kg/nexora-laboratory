@@ -80,12 +80,24 @@ function labArtwork(index) {
         group('rotate(20) translate(0 -23)',tube(arc))+glow(dot(0,0,12))
     }
   ]
+  const platform = repeat(4,k=>
+    '<ellipse cy="73" rx="'+(53+k*13)+'" ry="'+(6+k*2.5)+'" stroke="'+rim+'" opacity="'+(.75-k*.15)+'"/>')
+  const traces = index===0 ? iso(2,repeat(4,k=>group('rotate('+k*90+')',
+    repeat(8,j=>path('M'+(j*12-42)+' 60v14l'+(j-4)*4+' 9v18',j%3?'#7370db':'#d790ff',1.1))))) : ''
+  const sound = index===5 ? repeat(41,j=>group('translate('+(j-20)*5.4+' 0)',
+    rect(1.4,5+32*Math.abs(Math.sin(j*.77)),1,glass,'none'))) : ''
   const dust=repeat(42,k=>dot((k*71)%230-115,Math.sin(k*41+index)*82,k%7?.6:1.35,'#bbbaff'))
   return `<svg aria-hidden="true" viewBox="-120 -94 240 188" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <defs>${defs}</defs>
     <g opacity=".65">${dust}<ellipse rx="112" ry="43" transform="rotate(-22)" stroke="#9a95ff55"/>
     <circle r="83" stroke="#a39fff66" stroke-dasharray="1 7"/></g>
     <ellipse cy="76" rx="52" ry="5" fill="#040320" style="filter:blur(5px)"/>
+    <g opacity=".72">${platform}${traces}${sound}</g>
+    <g opacity=".8">
+      <ellipse cy="73" rx="58" ry="6" stroke="${rim}" stroke-width="3" style="filter:blur(3px)"/>
+      <ellipse cy="73" rx="58" ry="6" stroke="${rim}"/>
+      ${repeat(3,k=>group('translate('+(k===1?86:-89)+' '+(k*43-48)+')',path('M-7 0H7M0 -7V7','#b296ff',.8)+dot(0,0,1.6,'white')))}
+    </g>
     <g class="model">${shapes[index]()}</g>
     <path d="M-105 52h12m-6 -6v12M90 -50h10m-5 -5v10" stroke="#dddfff"/>
   </svg>`
