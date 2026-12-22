@@ -1,5 +1,7 @@
 ﻿// Optional WebGL viewer. The CSS scene remains available without a context.
 ;(()=>{
+ let bootStart=performance.now()
+ document.addEventListener('DOMContentLoaded',()=>bootStart=performance.now(),{once:true})
  const T=window.THREE,host=$('.scene')
  if(!T)return
  const canvas=document.createElement('canvas')
@@ -95,7 +97,7 @@
  const next=b(walk,'Далее →',()=>look((part+1)%names.length))
  const close=b(card,'×',()=>{wind=false;look(-1)});close.ariaLabel='К компьютеру'
  const tools=element('div',host,'engineTools')
- function settings(open){tools.hidden=!open;card.hidden=open||(part<0&&!wind)}
+ function settings(open){tools.hidden=!open;card.hidden=open||(part<0&&!wind&&!rear)}
  const tune=b(bar,'Режимы',()=>settings(tools.hidden))
  tools.hidden=true;card.hidden=true
  const options=element('div',tools,'engineOptions')
@@ -140,7 +142,54 @@
  cablePick.add(new Option('Все маршруты',''))
  for(const name of new Set(rig.routes.map(o=>o.name)))cablePick.add(new Option(name,name))
  cablePick.onchange=()=>{selectedWire=cablePick.value;wake()}
+ const portPick=element('select',card)
+ portPick.ariaLabel='Порт задней панели'
+ portPick.hidden=true
+ portPick.add(new Option('Общий вид сзади',''))
+ rig.ports.forEach(({name},i)=>portPick.add(new Option(name,i)))
+ selector.add(new Option('Подключения','13'))
+ let rear=false
+ const marker=new T.Box3Helper(new T.Box3(),0x62ffed)
+ world.add(marker)
+ let connectedPort=false
+ const plugButton=b(card,'Показать подключение',()=>{
+   connectedPort=!connectedPort
+   plugButton.textContent=connectedPort?'Отсоединить':'Показать подключение'
+   goal=connectedPort?[-.84,.28,56]:[-Math.PI/2,.015,42]
+   wake()
+ })
+ plugButton.hidden=true
+ function portView(){
+   connectedPort=false
+   plugButton.hidden=!portPick.value
+   plugButton.textContent='Показать подключение'
+   for(const port of rig.ports)port.plug.position.x=-58
+   const socket=rig.ports[portPick.value]
+   marker.visible=!!socket
+   title.textContent=socket?.name||'Задняя панель'
+   description.textContent=socket?.help||'Выберите разъём из списка. Сверху находятся порты платы, ниже выходы видеокарты и питание.'
+   focus=socket?socket.center.clone():V(-44,0,0)
+   goal=[-Math.PI/2,.015,socket?42:186]
+   if(socket){
+     marker.box.setFromCenterAndSize(focus,V(3,socket.h+1.8,socket.w+1.8))
+     marker.material.depthTest=false
+     marker.renderOrder=20
+   }
+   wake()
+ }
+ portPick.onchange=portView
+ b(options,'Подключения',()=>look(13))
  function look(i){
+   rear=i===13
+   portPick.hidden=!rear
+   plugButton.hidden=true
+   marker.visible=false
+   if(rear){
+     separate=false;wind=false;flowBtn.ariaPressed=false;part=-1
+     selector.value='13';portPick.value=''
+     card.hidden=false;tools.hidden=true;walk.hidden=true;modes.hidden=true;cablePick.hidden=true
+     syncLabel();portView();return
+   }
    part=i;selector.value=i;tools.hidden=true;card.hidden=i<0
    separate=false;wind=i===-1&&wind
    if(i>=0){title.textContent=names[i];description.textContent=tips[i]}
@@ -201,7 +250,15 @@
    })
    if(hit){
      let o=hit.object;while(o.parent!==world)o=o.parent
-     look(parts.indexOf(o))
+     let component=hit.object
+     while(component&&component!==o){
+       const index=rig.ports.findIndex(p=>p.o===component)
+       if(index>=0){
+         look(13);portPick.value=index;portView();return
+       }
+       component=component.parent
+     }
+     if(!rear)look(parts.indexOf(o))
    }
  }
  canvas.onwheel=e=>{if(host.classList.contains('theater')||e.shiftKey){e.preventDefault();zoom(e.deltaY>0?1.12:.88)}}
@@ -248,6 +305,11 @@
    renderer.shadowMap.needsUpdate=dirty||spread!==(separate?1:0)||head.position.z!==(part===9?21:0)
    last=now;dirty=false
    if(!stop)t+=dt
+   if(root.classList.contains('playing')){
+     const phase=Math.max(0,Math.min(1,(now-bootStart-1930)/1120))
+     az=base[0]+.95*(1-phase)**3
+     el=base[1]+.22*(1-phase)**3
+   }
    const k=stop?1:1-Math.exp(-10*dt)
    const move=(a,b)=>Math.abs(a-b)<.001?b:a+(b-a)*k
    az=move(az,goal[0]);el=move(el,goal[1]);distance=move(distance,goal[2])
@@ -261,6 +323,11 @@
      o.position.copy(destinations[i]).multiplyScalar(spread)
      guides[i].visible=part<0&&spread>.05&&o.visible
    })
+   for(const port of rig.ports){
+     const plug=port.plug
+     plug.visible=rear&&rig.ports[portPick.value]===port&&(connectedPort||plug.position.x> -57.95)
+     if(plug.visible)plug.position.x=move(plug.position.x,connectedPort?-45.2:-58)
+   }
    shadow.visible=part<0&&!separate
    for(const route of rig.routes)route.visible=part!==10||!selectedWire||route.name===selectedWire
    for(const [o,m] of lines)o.material=part===10?wireLight:m
@@ -295,6 +362,7 @@
    $('#parts').onclick=()=>{
      const p=modal('Все детали • 3D')
      names.forEach((name,i)=>b(p,name,()=>{dialog.close();look(i)}))
+     b(p,'Подключения',()=>{dialog.close();look(13)})
      assemblyLink(p)
    }
    const obs=new IntersectionObserver(([e])=>{visible=e.isIntersecting;wake()})
@@ -321,8 +389,3 @@
  attach()
  if(location.hash==='#tower')expand.click()
 })()
-
-
-
-
-

@@ -384,4 +384,3 @@ labs.forEach(([name,topic],i)=>{
   assistant.hidden=false
 })()
 
-

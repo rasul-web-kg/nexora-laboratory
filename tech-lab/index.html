@@ -5,15 +5,21 @@
 <title>Tech Lab - NEXORA Laboratory</title>
 <link rel="stylesheet" href="src/tech.css"><link rel="stylesheet" href="src/center.css">
 <link rel="stylesheet" href="src/assistant.css"><link rel="stylesheet" href="src/engine.css">
+<script>
+if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('pending')
+  setTimeout(()=>document.documentElement.classList.remove('pending'),8000)
+}
+</script>
 <body>
 <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню NEXORA"><svg viewBox="0 0 46 36" aria-hidden="true"><path fill="#baaaff" d="M0 34 8 2h9L9 34zm29 0 8-32h9l-8 32z"/><path fill="white" d="M8 2h10l20 32H28z"/></svg></button>
-<nav id="nav" hidden><a class="back" href="../index.html">Главная NEXORA</a><a href="#home">Tech Lab</a></nav>
-<header id="home"><a class="back brand" aria-label="NEXORA Laboratory" href="../index.html">EXORA</a>
-<a class="back" href="../index.html">Главная</a><a href="#tools">Инструменты</a><a href="#learn">Материалы</a>
+<nav id="nav" hidden><a class="back" href="../index.html#labs">Главная NEXORA</a><a href="#home">Tech Lab</a><a href="build.html">Сборка ПК в 3D</a></nav>
+<header id="home"><a class="back brand" aria-label="NEXORA Laboratory" href="../index.html#labs">EXORA</a>
+<a class="back" href="../index.html#labs">Главная</a><a href="#tools">Инструменты</a><a href="#learn">Материалы</a>
 <button id="pause" aria-label="Остановить анимацию">Ⅱ</button></header>
 <main>
 <div class="hero"><svg id="waves" aria-hidden="true" viewBox="0 0 1200 360" preserveAspectRatio="none"><defs><linearGradient id="stream"><stop stop-color="#3424cc"/><stop offset=".48" stop-color="#523dfc"/><stop offset=".78" stop-color="#a846ff"/><stop offset="1" stop-color="#59baff"/></linearGradient></defs></svg>
-<div class="copy"><a class="back crumb" href="../index.html">← NEXORA Laboratory</a>
+<div class="copy"><a class="back crumb" href="../index.html#labs">← NEXORA Laboratory</a>
 <small>01 / Компьютерная техника</small>
 <h1>Tech <span>Lab</span></h1>
 <p>Диагностика, ремонт, модернизация и оптимизация компьютеров. Помогаем разобраться в комплектующих и подобрать подходящую конфигурацию под ваши задачи.</p>
@@ -33,9 +39,18 @@
 <div id="liveActions" hidden><button id="hardware">Комплектующие</button><button id="review">Сводка для Нексоры</button></div></section></div></section>
 <section id="learn"><h2>Полезные материалы</h2><div id="articles"></div></section>
 </main>
-<footer><a class="back" href="../index.html">← Вернуться в NEXORA</a><a href="#home">Наверх ↑</a></footer>
+<footer><a class="back" href="../index.html#labs">← Вернуться в NEXORA</a><a href="#home">Наверх ↑</a></footer>
 <dialog aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><small>NEXORA / TECH LAB</small><h2 id="heading"></h2><div id="body"></div></dialog>
-<button hidden id="skip">Пропустить</button>
+<div id="techBoot" aria-hidden="true">
+<svg viewBox="0 0 120 120" fill="none" stroke="url(#techLight)" stroke-linejoin="round">
+<defs><linearGradient id="techLight" x2="1" y2="1"><stop stop-color="#63ffff"/><stop offset=".55" stop-color="#cdaaff"/><stop offset="1" stop-color="#904bff"/></linearGradient></defs>
+<path stroke-width="2" pathLength="1" d="M60 5 108 32V88L60 115 12 88V32Z"/>
+<path stroke-width="7" d="M26 44 60 24 94 44M60 25V65L88 81M48 42V89L33 80V58M71 45V59L88 69"/>
+<circle cx="61" cy="83" r="3" stroke-width="4"/>
+</svg><strong>TECH LAB</strong></div>
+<a href="build.html" id="buildInvite" hidden aria-label="Хочешь собрать ПК? Открыть пошаговую сборку" title="Сборка ПК в 3D">
+<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 22 7 12 12 2 7ZM2 7V17L12 22 22 17V7M12 12V22M7 4.5 17 9.5"/></svg>
+<span>Хочешь собрать ПК?</span></a>
 <div id="assistant" hidden>
   <button id="ask" aria-label="Нексора AI - открыть чат на весь экран" aria-controls="chat" aria-expanded="false" title="Нажмите для чата или смахните влево для боковой панели">
     <span><em>Здравствуйте! Чем могу вам помочь?</em></span>

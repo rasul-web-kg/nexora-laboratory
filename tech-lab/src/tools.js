@@ -415,6 +415,7 @@ function assembly(){
   show(assemblyStep)
 }
 function assemblyLink(parent){
+  button(parent,'Лаборатория сборки ПК',()=>location.assign('build.html')).className='simLink'
   button(parent,assemblyStep?'Продолжить сборку в 3D':'Сборка по шагам в 3D',assembly).className='assemblyLink'
 }
 

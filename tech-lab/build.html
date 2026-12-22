@@ -1,0 +1,286 @@
+﻿<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Сборка ПК - NEXORA Tech Lab</title>
+<link rel="stylesheet" href="src/build.css">
+<body>
+<header>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню NEXORA"><svg viewBox="0 0 46 36" aria-hidden="true"><path fill="#baaaff" d="M0 34 8 2h9L9 34zm29 0 8-32h9l-8 32z"/><path fill="white" d="M8 2h10l20 32H28z"/></svg></button>
+<nav id="nav" class="glass" aria-label="NEXORA" hidden><a id="mainLink" href="../index.html#labs">Главная NEXORA</a><a href="index.html">Tech Lab</a><a href="index.html#learn">Полезные материалы</a></nav>
+<a class="brand" href="./index.html"><span>NEXORA<small>TECH LAB</small></span></a>
+<nav><a href="index.html">Лаборатория</a><strong>Сборка ПК</strong><a href="index.html#learn">Материалы</a></nav>
+<div class="options"><button id="pause" aria-label="Пауза" title="Пауза">Ⅱ</button>
+<select id="quality" aria-label="Качество"><option>Auto</option><option>Low</option><option>Medium</option><option>High</option><option>Ultra</option></select>
+<button id="full" title="Полный экран" aria-label="Полный экран">⛶</button></div>
+</header>
+<main>
+<div id="workspace">
+<aside id="steps" class="glass"><h2>Этапы сборки</h2><div id="sequence"></div></aside>
+<section id="work">
+<div class="heading">
+<button id="prevCase" aria-label="Предыдущий корпус" title="Предыдущий корпус">‹</button>
+<div aria-live="polite"><small id="number"></small><h1 id="name"></h1><div id="wireCaption" hidden></div></div>
+<button id="nextCase" aria-label="Следующий корпус" title="Следующий корпус">›</button>
+</div>
+<div id="stage" tabindex="0" aria-label="Модель. Стрелки вращают, Shift и стрелки перемещают, плюс и минус меняют масштаб.">
+<div id="notes" aria-hidden="true"></div><span id="dimensions" hidden></span><span id="part" hidden></span>
+<svg id="wireMap" aria-hidden="true" style="display:none">
+<path id="wireLine"/><path id="wireDone"/><circle id="wireTip" r="5"/>
+<g id="wireStart"><circle r="11"/><text y="4">1</text></g>
+<g id="wireEnd"><circle r="11"/><text y="4">2</text></g>
+</svg>
+</div>
+<div id="bar">
+<select id="cameraMode" aria-label="Ракурс">
+<option value="route" id="routeOption" hidden disabled>Маршрут</option>
+<option value="macro">Макро</option><option value="wide">Общий вид</option><option value="front">Спереди</option><option value="rear">Сзади</option><option value="explode">Разборка</option><option value="clear">Без панелей</option><option value="wires">Кабели сзади</option>
+</select>
+<button id="replayWire" hidden>Повторить</button>
+<button id="spin" title="Автоповорот" aria-label="Автоповорот">↻</button>
+<button id="zoom" aria-label="Приблизить">+</button><button id="out" aria-label="Отдалить">-</button>
+<button id="pan" aria-label="Перемещение" title="Перемещение">✥</button>
+<button id="home" aria-label="Вернуть ракурс" title="Вернуть ракурс">⌂</button>
+<button id="glass">Стекло</button><button id="split">Разобрать</button>
+<button id="light">Свет</button><button id="grid">Сетка</button><button id="size">Размеры</button>
+</div>
+</section>
+<aside id="library" class="glass">
+<h2 id="catalogTitle">Выбор корпуса</h2>
+<div class="search" id="search"><input type="search" id="query" placeholder="Поиск по названию" aria-label="Поиск"><button id="toggle" aria-expanded="false">Фильтры</button></div>
+<div id="filters" hidden></div><div id="cards"></div>
+<div id="amount" hidden></div><div id="report"></div><div id="actions"><button id="save">Сохранить</button> <button id="export">Экспорт</button></div>
+</aside>
+<section id="guide" class="glass">
+<button id="face" title="Свернуть или развернуть Нексору" aria-label="Нексора" aria-expanded="true"></button>
+<div><small>✦ НЕКСОРА</small><p id="speech" aria-live="polite"></p></div>
+</section>
+</div>
+<footer><div><small id="count"></small><progress aria-label="Этапы сборки" max="11" value="0"></progress></div>
+<button id="resume" hidden>Продолжить</button><button id="back">Назад</button><button id="next"></button></footer>
+</main>
+<script id="catalog" type="application/json">
+{
+  "cases": [
+    {
+      "brand": "CORSAIR",
+      "name": "iCUE 4000D RGB AIRFLOW Black",
+      "model": "airflow", "gpuMax": 360, "psuMax": 220, "coolerMax": 170,
+      "feature": "Три вентилятора с RGB за треугольной перфорацией. За передней панелью есть съёмный фильтр.",
+      "size": "453 × 230 × 466",
+      "fans": "3 × AF120 RGB ELITE",
+      "version": "CC-9011240-WW",
+      "formats": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX",
+        "E-ATX"
+      ],
+      "type": "Mid-Tower",
+      "glass": "Закалённое стекло",
+      "source": "https://www.corsair.com/us/en/p/pc-cases/cc-9011240-ww/icue-4000d-rgb-airflow-mid-tower-case-black-3x-af120-rgb-elite-fans-icue-lighting-node-pro-controller-high-airflow-design-cc-9011240-ww",
+      "ready": true,
+      "verified": "Каталожные параметры, без точных координат креплений"
+    },
+    {
+      "brand": "NZXT",
+      "name": "H5 Flow",
+      "model": "h5", "gpuMax": 410, "psuMax": 200, "coolerMax": 170, "rearRadiator": false,
+      "feature": "Через сетчатый кожух воздух поступает к видеокарте. Один вентилятор стоит спереди, второй сзади.",
+      "size": "430 × 225 × 465",
+      "fans": "2 × F120Q",
+      "version": "2024",
+      "formats": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX",
+        "E-ATX"
+      ],
+      "type": "Mid-Tower",
+      "glass": "Закалённое стекло",
+      "source": "https://support.nzxt.com/hc/en-us/articles/40225168535451-H5-Flow-2024-Specs",
+      "ready": true,
+      "verified": "Каталожные параметры, без точных координат креплений"
+    },
+    {
+      "brand": "Lian Li",
+      "name": "LANCOOL 216",
+      "model": "lancool", "gpuMax": 392, "psuMax": 220, "psuExclusive": true, "coolerMax": 180.5, "rearRadiator": false,
+      "feature": "Два вентилятора по 160 мм занимают почти весь фасад. Под боковым стеклом проходит отдельная сетчатая панель.",
+      "size": "480.9 × 235 × 491.7",
+      "fans": "2 × 160 + 1 × 140 мм",
+      "version": "Black",
+      "formats": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX",
+        "E-ATX"
+      ],
+      "type": "Mid-Tower",
+      "glass": "Закалённое стекло",
+      "source": "https://lian-li.com/product/lancool-216/?cn-reloaded=1",
+      "ready": true,
+      "verified": "Каталожные параметры, без точных координат креплений"
+    },
+    {
+      "brand": "DeepCool",
+      "name": "CH560",
+      "model": "ch560", "gpuMax": 380, "psuMax": 170, "coolerMax": 175,
+      "feature": "Под стеклом расположена широкая сетка. Она пропускает воздух к видеокарте и блоку питания.",
+      "size": "458 × 230 × 471",
+      "fans": "3 × 140 + 1 × 120 мм ARGB",
+      "version": "Black",
+      "formats": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX",
+        "E-ATX"
+      ],
+      "type": "Mid-Tower",
+      "glass": "Стекло и сетка",
+      "source": "https://www.deepcool.com/products/Cases/CH560-New-Generation-of-Airflow-Case/2023/17101.shtml",
+      "ready": true,
+      "verified": "Каталожные параметры, без точных координат креплений"
+    },
+    {
+      "brand": "Fractal Design",
+      "name": "North",
+      "model": "north", "gpuMax": 355, "psuMax": 255, "coolerMax": 170,
+      "feature": "За деревянными рейками спрятаны фильтр и два вентилятора. Длина БП зависит от положения корзин HDD.",
+      "guide": "https://support.fractal-design.com/support/solutions/articles/4000189455-north",
+      "size": "447 × 215 × 469",
+      "fans": "2 × Aspect 14 PWM",
+      "version": "Charcoal Black TG Light",
+      "formats": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "type": "Mid-Tower",
+      "glass": "Закалённое стекло",
+      "source": "https://www.fractal-design.com/products/cases/north-series/north/north-charcoal-black-tg-light/",
+      "ready": true,
+      "verified": "Каталожные параметры, без точных координат креплений"
+    },
+    {
+      "brand": "Cooler Master",
+      "name": "MasterBox TD500 Mesh V2",
+      "model": "td500", "gpuMax": 410, "psuMax": 200, "coolerMax": 165,
+      "feature": "За гранёной сеткой стоят три вентилятора с ARGB. Верхняя крышка снимается для доступа к охлаждению.",
+      "size": "499 × 210 × 500",
+      "fans": "3 × CF120 ARGB",
+      "version": "TD500V2-KGNN-S00",
+      "formats": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX",
+        "E-ATX"
+      ],
+      "type": "Mid-Tower",
+      "glass": "Закалённое стекло",
+      "source": "https://www.coolermaster.com/en-us/products/masterbox-td500-mesh-v2.html",
+      "ready": true,
+      "verified": "Каталожные параметры, без точных координат креплений"
+    },
+    {
+      "brand": "ASUS",
+      "name": "TUF Gaming GT502",
+      "model": "gt502", "gpuMax": 400, "psuMax": 200, "coolerMax": 163, "dual": true,
+      "feature": "Две камеры разделены поддоном платы. Блок питания и накопители устанавливаются за ним. Сверху видны ручки.",
+      "size": "446 × 285 × 450",
+      "fans": "В модели нет корпусных вентиляторов",
+      "version": "GT502",
+      "formats": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "type": "Mid-Tower",
+      "glass": "Закалённое стекло",
+      "source": "https://www.asus.com/motherboards-components/cases/tuf-gaming/tuf-gaming-gt502/techspec/",
+      "ready": true,
+      "verified": "Каталожные параметры, без точных координат креплений"
+    },
+    {
+      "brand": "HYTE",
+      "name": "Y60",
+      "model": "y60", "gpuMax": 375, "gpuThickness": 75, "psuMax": 235, "coolerMax": 160, "dual": true, "vertical": true,
+      "feature": "Три стекла образуют скошенный угол. Видеокарта подключается вертикально через райзер PCIe. Под полом спрятаны два вентилятора.",
+      "guide": "https://hyte.com/de/blog/y60-atx-case-gpu-center-stage",
+      "size": "456 × 285 × 462",
+      "fans": "3 × 120 мм",
+      "version": "Y60",
+      "formats": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX",
+        "E-ATX"
+      ],
+      "type": "Mid-Tower",
+      "glass": "Закалённое стекло",
+      "source": "https://hyte.com/en-US/y60",
+      "ready": true,
+      "verified": "Каталожные параметры, без точных координат креплений"
+    },
+    {
+      "brand": "DELUX",
+      "name": "DLC-DS1113 Gaming",
+      "model": "ds1113",
+      "version": "DLC-DS1113 · Black",
+      "type": "Mid-Tower",
+      "formats": ["Micro-ATX"],
+      "size": "341 × 200 × 452",
+      "frontType": "Стекло",
+      "glass": "Закалённое стекло спереди и сбоку",
+      "fans": "3 × 120 мм RGB",
+      "feature": "Две стеклянные панели и сетчатая крыша. В учебной сборке три RGB-вентилятора стоят спереди. Зазоры для комплектующих рассчитаны по 3D-модели.",
+      "gpuMax": 285, "psuMax": 155, "coolerMax": 155, "rearRadiator": false,
+      "estimatedLimits": true,
+      "source": "https://gshop.kg/product/delux-dlc-ds1113-gaming",
+      "ready": true,
+      "verified": "Размеры и оснащение по каталогу. Компоновка и предельные размеры деталей относятся к учебной модели."
+    },
+    {
+      "brand": "DELUX",
+      "name": "DLC-DW605",
+      "model": "dw605",
+      "version": "DLC-DW605 · Black",
+      "type": "Midi-Tower",
+      "formats": ["ATX", "Micro-ATX"],
+      "size": "400 × 176 × 410",
+      "frontType": "Глянцевый",
+      "glass": "Стальная стенка с вентиляцией",
+      "fans": "Заднее место 80 мм · без подсветки",
+      "feature": "Блок питания устанавливается сверху. За стальной крышкой есть место для низкого кулера. В учебной сборке используем Intel Stock.",
+      "gpuMax": 320, "psuMax": 160, "coolerMax": 150, "rearRadiator": false,
+      "topPsu": true,
+      "source": "https://gshop.kg/product/delux-dlc-dw605",
+      "ready": true,
+      "verified": "Габариты, длина GPU и высота кулера по каталогу. Длина БП и места креплений оценены для 3D-модели."
+    }
+  ],
+  "boards": [
+    {
+      "brand": "ASUS",
+      "name": "PRIME H510M-R R2.0",
+      "socket": "LGA1200",
+      "chipset": "H470",
+      "type": "Micro-ATX",
+      "ram": "DDR4",
+      "size": "188 × 218",
+      "memory": "2 × DIMM, до 64 ГБ",
+      "power": "24-pin + 4-pin",
+      "slots": "PCIe x16 + x1",
+      "storage": "4 × SATA 6 Гбит/с, без M.2",
+      "rear": "HDMI, VGA, LAN, 2 × PS/2, 4 × USB-A, 3 × аудио",
+      "source": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1200/PRIME_H510M-R_R2.0/E21869_PRIME_H510M-R_R2.0_UM_WEB_041123.pdf?model=PRIME+H510M-R+R2.0-CSM",
+      "ready": true,
+      "verified": "Руководство E21869, координаты креплений приблизительные"
+    }
+  ]
+}
+</script>
+<script src="src/vendor/three.min.js"></script><script src="src/tower.js"></script>
+<script src="src/chassis.js"></script><script src="src/prime.js"></script>
+<script src="src/components.js"></script><script src="src/parts.js"></script><script src="src/loom.js"></script><script src="src/studio.js"></script><script src="src/build.js"></script>
+</body></html>

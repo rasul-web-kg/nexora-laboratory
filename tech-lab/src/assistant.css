@@ -12,7 +12,7 @@
 #assistant #ask{width:50px;height:50px;touch-action:pan-y;border:0;background:none}
 #ask .portrait{
   position:absolute;inset:0;border-radius:50%;
-  background:url("../assets/images/assistant/nexora-portrait.webp") 50% 41.5% / 185% auto;
+  background:url("../../assets/images/assistant/nexora-portrait.webp") 50% 41.5% / 185% auto;
   border:2px solid #e1caff;box-shadow:0 0 6px #ecbbff,0 0 22px #8b5cf6;
   transition:transform .4s
 }
@@ -57,7 +57,7 @@
 .nxScene,.nxPhoto,.nxWide,.nxScene:before{position:absolute;inset:0;pointer-events:none}
 .nxScene{z-index:-1;overflow:hidden;transition:opacity .45s}
 .nxPhoto,.nxWide{inset:-6px;translate:var(--pan,0px) var(--lift,0px);transition:opacity .45s,translate .8s ease-out}
-.nxPhoto{background:url("../assets/images/assistant/nexora-portrait.webp") center 81% / auto 145% no-repeat}
+.nxPhoto{background:url("../../assets/images/assistant/nexora-portrait.webp") center 81% / auto 145% no-repeat}
 .nxWide{opacity:0}
 .nxScene:before{content:"";z-index:1;background:linear-gradient(#05021988,transparent 16% 34%,#080425ac 54%,#060320e0),radial-gradient(ellipse at 0 75%,#7047ff55,transparent 65%);animation:nxLight 6s ease-in-out alternate infinite}
 .nxScene:after{inset:46% 10% auto;height:14%;rotate:-14deg;opacity:.46;animation:nxOrbit 8s alternate infinite ease-in-out}
@@ -102,7 +102,7 @@
 #question input::placeholder{color:#d4cbea}
 #chat #question button{background:linear-gradient(135deg,#994dff,#5337b8);border-color:#c69aff;box-shadow:0 0 16px #834dfa77}
 @media(min-width:850px) and (min-aspect-ratio:6/5){
-  .full .nxWide{opacity:1;background:url("../assets/images/assistant/nexora-landscape.webp") right center / min(100vw,200dvh) auto no-repeat;inset:50% 0 auto auto;width:min(100vw,200dvh);height:min(50vw,100dvh);transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 9% 92%,transparent),linear-gradient(90deg,transparent,#000 5%);mask-composite:intersect}
+  .full .nxWide{opacity:1;background:url("../../assets/images/assistant/nexora-landscape.webp") right center / min(100vw,200dvh) auto no-repeat;inset:50% 0 auto auto;width:min(100vw,200dvh);height:min(50vw,100dvh);transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 9% 92%,transparent),linear-gradient(90deg,transparent,#000 5%);mask-composite:intersect}
   .full .nxPhoto{opacity:0}
   .full .nxScene:before{background:radial-gradient(ellipse at 10% 65%,#4535c55c,transparent 60%)}
   .full .nxScene:after{inset:60% -3% auto auto;width:40%;height:13%}

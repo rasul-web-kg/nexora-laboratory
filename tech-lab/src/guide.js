@@ -1,4 +1,4 @@
-;(() => {
+﻿;(() => {
   const assistant = document.querySelector('#assistant')
   const get = selector => assistant.querySelector(selector)
   const chat = get('#chat'), ask = get('#ask'), mode = get('#mode')
@@ -49,7 +49,7 @@
       if(!chat.hidden || assistant.classList.contains('folded'))return
       ask.classList.add('greet')
       greetingTimer=setTimeout(()=>ask.classList.remove('greet'),5500)
-    },700)
+    },5800)
   }
   new MutationObserver(afterGenesis).observe(document.documentElement,{attributes:true,attributeFilter:['class']})
   window.addEventListener('load',afterGenesis,{once:true})

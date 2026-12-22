@@ -1,5 +1,5 @@
 ﻿// Coordinates in 5 mm units. +X intake side, +Y roof, +Z window.
-function buildTower(T,world){
+function towerKit(T){
  const V=(...a)=>new T.Vector3(...a)
  function add(parent,obj,x=0,y=0,z=0){
    obj.position.set(x,y,z);parent.add(obj);return obj
@@ -47,10 +47,6 @@ function buildTower(T,world){
    for(let y=4;y<128;y+=8)for(let x=4;x<512;x+=8){c.beginPath();c.arc(x,y,3,0,7);c.fill()}
  })
  const vent=material(0xffffff,.7,.6,{map:grille,alphaTest:.5,side:T.DoubleSide})
- const names=['Корпус','Материнская плата','CPU','GPU','RAM','SSD M.2','HDD','PSU','Охлаждение','Термопаста','Кабели','SSD SATA','Стекло']
- const parts=names.map(name=>{const o=group(world);o.name=name;return o})
- const [frame,board,cpu,gpu,ram,ssd,hdd,psu,cool,paste,cables,sata,windows]=parts
- mesh(windows,new T.PlaneGeometry(87,90),new T.MeshBasicMaterial({map:sheen,opacity:.2,transparent:true,depthWrite:false}),0,0,23.9)
  const rotors=[],details=[]
  const fine=p=>{const o=group(p);details.push(o);return o}
  const screw=(p,x,y,z)=>{
@@ -85,7 +81,7 @@ function buildTower(T,world){
  const bloom=new T.MeshBasicMaterial({map:halo,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide})
  bloom.color=rgb.color
  const ring=new T.TorusGeometry(1,.05,7,48)
- function fan(p,x,y,z,r,axis='z',lit=true){
+ function fan(p,x,y,z,r,axis='z',lit=true,monogram=true){
    const o=group(p,x,y,z)
    if(axis==='x')o.rotation.y=Math.PI/2
    if(axis==='up')o.rotation.x=-Math.PI/2
@@ -107,10 +103,20 @@ function buildTower(T,world){
    mesh(o,ring,lit?rgb:alu,0,0,.18).scale.setScalar(.964)
    mesh(o,ring,lit?rgb:alu,0,0,-.2).scale.setScalar(.954)
    mesh(o,ring,alu,0,0,.24).scale.setScalar(.27)
+   if(monogram){
    for(const s of [-1,1])block(o,s*.08,0,.252,.025,.2,.01,lit?ice:alu)
    block(o,0,0,.252,.025,.25,.01,lit?ice:alu).rotation.z=.68
+   }else cylinder(o,0,0,.251,.19,.015,steel)
    wire(o,rubber,.02,[0,0,-.22],[.52,-.48,-.23],[1,-.94,-.22])
  }
+ return {V,add,group,material,steel,alu,ink,rubber,copper,pcb,glass,rgb,ice,mesh,block,cylinder,wire,textures,surface,tag,sheen,vent,rotors,details,fine,screw,fan}
+}
+function buildTower(T,world){
+ const {V,add,group,material,steel,alu,ink,rubber,copper,pcb,glass,rgb,ice,mesh,block,cylinder,wire,textures,surface,tag,sheen,vent,rotors,details,fine,screw,fan}=towerKit(T)
+ const names=['Корпус','Материнская плата','CPU','GPU','RAM','SSD M.2','HDD','PSU','Охлаждение','Термопаста','Кабели','SSD SATA','Стекло']
+ const parts=names.map(name=>{const o=group(world);o.name=name;return o})
+ const [frame,board,cpu,gpu,ram,ssd,hdd,psu,cool,paste,cables,sata,windows]=parts
+ mesh(windows,new T.PlaneGeometry(87,90),new T.MeshBasicMaterial({map:sheen,opacity:.2,transparent:true,depthWrite:false}),0,0,23.9)
  for(const s of [-1,1]){
    for(const t of [-1,1]){
      block(frame,s*44,0,t*22,2,94,2)
@@ -127,7 +133,11 @@ function buildTower(T,world){
  block(windows,0,0,23.45,88,91,.8,glass)
  block(windows,45.6,0,0,.8,91,43,glass)
  block(frame,0,0,-22,87,90,1,steel)
- block(frame,-44,0,0,41,88,1,vent).rotation.y=Math.PI/2
+ block(frame,-44,-15,0,1,58,41,steel)
+ block(frame,-44,29,-14,1,30,13,steel)
+ block(frame,-44,39,6,1,10,27,steel)
+ block(frame,-44.6,21,6,26,28,.44,vent).rotation.y=Math.PI/2
+ block(frame,-44.6,-35,-9,.5,16,21,vent)
  for(let y=-21;y<=27;y+=24)fan(frame,39,y,0,11.4,'x')
  fan(frame,-40,21,1,10,'x')
   for(const s of [-1,1])block(frame,42,0,s*17,1,86,7,vent)
@@ -159,8 +169,8 @@ function buildTower(T,world){
  block(cpu,-12,15,-10.4,12,12,1.2,alu)
  cylinder(board,12,-18,-13,2.6,1.6,alu)
  for(let i=0;i<6;i++){
-   block(board,-41,2+i*5,-10,7,4,7,alu)
-   block(board,-44.65,2+i*5,-10,.4,2.8,5,ink)
+
+
    block(board,18,-19+i*2,-12,4,1.7,4,ink)
  }
  block(board,19,14,-12,3,14,4,ink)
@@ -193,7 +203,7 @@ function buildTower(T,world){
  block(gpu,-8,-7,18.6,66,.55,.4,rgb)
  tag(gpu,'NEXORA   /   GPU',-14,-10,18.6,22,4)
  block(gpu,-43,-9,2,1,13,31,alu)
- for(let i=0;i<4;i++)block(gpu,-44,-7,-9+i*7,2,2,i?4:5,ink)
+
  block(gpu,18,-6,18,7,3,3,ink)
  block(psu,-20,-35,0,42,17,39,ink)
  block(psu,-20,-35,19.6,40,15,.4,steel)
@@ -257,6 +267,78 @@ function buildTower(T,world){
  loom('RGB',2,[[38,45,20],[32,44,14],[32,43,-16],[25,36,-17],[16,33,-12]])
  loom('Передняя панель',2,[[44,31,21],[43,30,17],[42,-24,17],[32,-24,4],[18,-23,-12]])
  for(const [x,y] of [[19,33],[16,33],[18,-23]])block(board,x,y,-13,2,2,3,ink)
+ // Local +Z faces out of the rear panel. Each connector follows its own component.
+ const ports=[]
+ const blue=material(0x265dcc,.18,.42),gold=material(0xffcc66,.75,.23)
+ function socket(parent,name,y,z,w,h,help,shape){
+   const o=group(parent,-45.2,y,z)
+   o.rotation.y=-Math.PI/2
+   o.name=name
+   block(o,0,0,-.42,w+.65,h+.6,.75,steel)
+   const outline=shape||[[-1,-1],[1,-1],[1,1],[-1,1]]
+   const path=new T.Shape(outline.map(([x,y])=>new T.Vector2(x*w/2,y*h/2)))
+   mesh(o,new T.ExtrudeGeometry(path,{depth:.34,bevelEnabled:false}),alu)
+   const hole=mesh(o,new T.ExtrudeGeometry(path,{depth:.37,bevelEnabled:false}),rubber)
+   hole.scale.set(.88,.8,1)
+   const plug=group(world,-45.2,y,z)
+   plug.rotation.y=-Math.PI/2
+   plug.visible=false
+   const jack=name==='Наушники'||name==='Микрофон'||name==='Линейный вход'
+   const wide=name==='VGA'
+   const size=jack?2.5:w
+   if(jack){
+     cylinder(plug,0,0,-.5,.49,2.8,gold)
+     cylinder(plug,0,0,3,1.25,4.5,ink)
+   }else{
+     const tip=mesh(plug,new T.ExtrudeGeometry(path,{depth:2.3,bevelEnabled:false}),wide?blue:alu,0,0,-1)
+     tip.scale.set(.86,.8,1)
+     block(plug,0,0,3.4,w+.25,h+.25,4.3,wide?blue:ink)
+     block(plug,0,h*.5+.15,3.4,w*.7,.16,1,ice)
+     if(wide)for(const k of [-1,1])cylinder(plug,k*4.6,0,3.4,.69,5,steel)
+   }
+   for(let k=0;k<5;k++)cylinder(plug,0,0,5.6+k*.52,size*.2*(1-k*.08),.4,steel)
+   wire(plug,rubber,Math.min(.8,size*.14),[0,0,7],[0,0,10],[1,-2,15],[5,-13,20],[5,-45,24])
+   ports.push({name,o,w,h,help,plug,center:V(-45.2,y,z)})
+   return o
+ }
+ const hdmi=[[-1,1],[1,1],[1,-.25],[.67,-1],[-.67,-1],[-1,-.25]]
+ const dp=[[-1,1],[1,1],[1,-.4],[.74,-1],[-1,-1]]
+ block(board,-43,17,-12,3.4,36,13,alu)
+ for(let j=0;j<4;j++){
+   const o=socket(gpu,j?'DisplayPort '+j:'HDMI',-8,-9+7*j,5.4,2.5,
+     j?'Кабель DisplayPort от монитора подключите к видеокарте. Скошенный угол задаёт ориентацию.':'Подключите монитор или телевизор к HDMI видеокарты. На дисплее выберите соответствующий вход HDMI.',j?dp:hdmi)
+   block(o,0,.12,.42,3.9,.4,.13,ink)
+   for(let i=0;i<12;i++)block(o,-1.65+i*.3,.12,.5,.13,.25,.04,gold)
+ }
+ const vga=socket(board,'VGA',29,-12,7,3.6,'Аналоговый монитор подключают к синему порту платы, если доступна встроенная графика. Для цифрового выхода видеокарты нужен активный адаптер на VGA.',[[-1,1],[1,1],[.82,-1],[-.82,-1]])
+ block(vga,0,0,.39,5.9,2.8,.16,blue)
+ for(let y=-1;y<=1;y++)for(let i=0;i<5;i++)cylinder(vga,i-2+(y===0?.33:0),y*.8,.51,.21,.12,ink)
+ for(const s of [-1,1])screw(vga,s*4.6,0,.4)
+ for(let j=0;j<2;j++){
+   const usb=socket(board,'USB-A '+(j+1),22,-15+6*j,4.6,2.5,'Сюда подключаются клавиатура, мышь или внешний накопитель с прямоугольным штекером USB-A.')
+   block(usb,0,-.4,.44,3.9,.72,.15,blue)
+   for(let k=0;k<4;k++)block(usb,k-.15-1.35,-.3,.55,.34,.3,.1,gold)
+ }
+ const net=socket(board,'LAN',15,-12,5.4,4.8,'Подключите Ethernet-кабель от роутера в разъём RJ45 до фиксации защёлки.')
+ for(let i=0;i<8;i++)block(net,i*.48-1.68,1,.42,.18,1.4,.2,gold)
+ block(net,0,-2,.4,2,1,.25,rubber)
+ for(const s of [-1,1])block(net,s*2.2,2,.5,.7,.42,.2,ice)
+ for(let j=0;j<3;j++){
+   const jack=socket(board,['Линейный вход','Наушники','Микрофон'][j],6,-16+4*j,2.8,2.8,
+     ['Синий вход для линейного аудиосигнала.','Зелёный выход для наушников или активных колонок.','Розовый вход для микрофона.'][j])
+   cylinder(jack,0,0,.65,1.32,.68,material([0x3a85ff,0x47e9a5,0xff5794][j]))
+   cylinder(jack,0,0,1,.72,.12,rubber)
+ }
+ const inlet=socket(psu,'Питание',-35,9,10,7,'Кабель питания подключается к блоку питания после завершения сборки. Не вскрывайте блок.',[[-1,-1],[1,-1],[1,.45],[.6,1],[-.6,1],[-1,.45]])
+ for(const s of [-1,0,1])block(inlet,s*2.6,s?-1:1,.85,.5,1.8,1.1,alu)
+ block(psu,-45.3,-35,-2,1.4,6,5,ink)
+ for(let j=0;j<3;j++)block(frame,-45,-16-j*3,2,.8,2,31,steel)
+
+ batchMeshes(T,world)
+ return {ports,parts,names,rotors,details,rgb,ice,air,aio,head,layer,cracks,routes,textures}
+}
+
+function batchMeshes(T,world){
  // Batch identical primitives within each moving parent.
  world.updateMatrixWorld(true)
  const parents=[]
@@ -274,10 +356,5 @@ function buildTower(T,world){
      p.add(batch)
    }
  }
- return {parts,names,rotors,details,rgb,ice,air,aio,head,layer,cracks,routes,textures}
 }
-
-
-
-
 

@@ -39,10 +39,6 @@ nav.onfocusout=e=>{if(e.relatedTarget&&!nav.contains(e.relatedTarget)&&e.related
 for(const name of ['OS Lab','Web Lab','App Lab','MANAS AI','Music Lab','Design Lab','Design Playground']){
   element('em',element('span',nav,'',name),'','В разработке')
 }
-for(const a of document.querySelectorAll('.back')){
-  if(location.hostname==='127.0.0.1' || location.hostname==='localhost')a.href='../index.html#labs'
-  else if(location.protocol!=='file:')a.href='../index.html#labs'
-}
 const lightMode=navigator.hardwareConcurrency<=4 || innerWidth<600
 for(let i=0;i<(lightMode?9:21);i++){
   const wave=document.createElementNS('http://www.w3.org/2000/svg','path')
@@ -199,12 +195,25 @@ function pause(value){
 $('#pause').onclick=()=>pause(!document.body.classList.contains('paused'))
 document.addEventListener('visibilitychange',sync)
 new IntersectionObserver(([e])=>{active=e.isIntersecting;sync()}).observe(camera)
-function skipIntro(){root.classList.remove('playing');$('#skip').hidden=true}
-$('#skip').onclick=skipIntro
-reduce.addEventListener('change',()=>{skipIntro();pause(reduce.matches)})
-paint();pause(reduce.matches)
-if(!reduce.matches&&!location.hash){
-  root.classList.add('playing');$('#skip').hidden=false;setTimeout(skipIntro,1970)
+// Старт после инициализации движка или выбора резервной сцены.
+const invitation=$('#buildInvite')
+let introTimer,inviteTimer
+function skipIntro(){
+  clearTimeout(introTimer)
+  root.classList.remove('pending','playing')
+  if(!invitation.hidden)return
+  invitation.hidden=false
+  if(!location.hash){
+    invitation.classList.add('asking')
+    inviteTimer=setTimeout(()=>invitation.classList.remove('asking'),5000)
+  }
 }
 
+reduce.addEventListener('change',()=>{skipIntro();pause(reduce.matches)})
+paint();pause(reduce.matches)
+document.addEventListener('DOMContentLoaded',()=>{
+  if(!root.classList.contains('pending')||reduce.matches||location.hash||dialog.open)return skipIntro()
+  root.classList.replace('pending','playing')
+  introTimer=setTimeout(skipIntro,3650)
+},{once:true})
 

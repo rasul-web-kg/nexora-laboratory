@@ -14,7 +14,7 @@
 .engineTools input[type=color]{padding:3px}
 .engineTools input{accent-color:#be7bff}
 .engineCard{top:auto;bottom:60px;width:100%;padding:12px 50px 12px 16px}
-.engineCard>button{position:absolute;right:5px;top:5px}
+.engineCard>button:first-of-type{position:absolute;right:5px;top:5px}
 .engineCard p{color:#dddaf5;font-size:14px;margin:4px 0;line-height:1.45}
 .engineCard strong{color:#92fcff}
 .engine:has(.engineCard:not([hidden])) #tower{height:calc(100% - 236px)}
@@ -50,3 +50,7 @@ body.viewPC{overflow:hidden}
 .theater .engineCard{width:42%;max-height:calc(100% - 124px);bottom:60px}
 }
 
+
+.engineCard>button:last-child{margin-top:6px;border-color:#78dfff}
+.engineCard:has(select:not([hidden])) select{display:block;max-width:100%;width:100%}
+@media(max-width:959px){.engineCard:has(select:not([hidden])){max-height:204px}}
